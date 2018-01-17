@@ -8,7 +8,7 @@
 ### Content Type
 
 - Default Content type is set to ```application/json``` which needs to be taken into consideration when migrating 1.3 application and/or operating in the mixed mode (i.e., 1.3 producer -> 2.0 consumer).
-- Messages with textual payloads and "contentType" `text/*` or `*/json` will be converted to ```Message<String>``` to maintain the behavioral compatibility with previous version of the framework. Message's payload will still be converted to the appropriate argument type by the argument resolvers (```MessageConverter````s) if such argument is not a `String` (i.e., POJO) essentially resulting in secondary conversion which is not necessary for most cases. We are considering a flag to override this behavior to avoid secondary conversion.
+- Messages with textual payloads and "contentType" `text/*` or `*/json` will be converted to ```Message<String>``` to maintain the behavioral compatibility with previous version of the framework. Message's payload will still be converted to the appropriate argument type by the argument resolvers (```MessageConverter```'s) if such argument is not a `String` (i.e., POJO) essentially resulting in secondary conversion which is not necessary for most cases. We are considering a flag to override this behavior to avoid secondary conversion.
 
 ### Partitioning
 
