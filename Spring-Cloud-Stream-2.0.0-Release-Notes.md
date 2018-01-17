@@ -1,6 +1,7 @@
 ## Key Features
 
-- Polling Consumer - 
+- Polling Consumer 
+- Micrometer
 
 ## Notable changes, enhancements and improvements
 
