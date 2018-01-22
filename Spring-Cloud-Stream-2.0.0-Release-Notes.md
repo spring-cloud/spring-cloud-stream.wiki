@@ -28,4 +28,12 @@
 - [TODO: ensure error is thrown at init] `partitionCount` must be accompanied by 'partitionKeyExtractor' otherwise it's an error
 
 TODO 1.3 to 2.0 need migration pass for KryoConversion see #1142
-   - Actually consider section on overriding MessageCopnverters since by simply configuring 
+   - Actually consider section on overriding MessageCopnverters since by simply configuring `@StreamMessageConverter` and placing it ahead of existing one for the targeted content type one can accomplish override
+
+```
+@Bean
+@StreamMessageConverter
+public AlwaysStringKryoMessageConverter kryoOverrideMessageConverter() {
+	return new AlwaysStringKryoMessageConverter(MimeType.valueOf("application/x-java-object"));
+}
+```
