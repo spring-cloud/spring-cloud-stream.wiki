@@ -27,4 +27,4 @@
 - Note about `partitionKeyExtractorClass` deprecation in favor of Spring configured beans
 - [TODO: ensure error is thrown at init] `partitionCount` must be accompanied by 'partitionKeyExtractor' otherwise it's an error
 
-TODO 1.3 to 2.0 need migration pass for KryoConversion see 31142
+TODO 1.3 to 2.0 need migration pass for KryoConversion see #1142
