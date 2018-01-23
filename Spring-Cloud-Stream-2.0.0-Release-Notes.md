@@ -17,7 +17,7 @@
    - JavaSerializationMessageConverter (DEPRECATED) - tbd
    - KryoMessageConverter (DEPRECATED) - tbd
    - JsonUnmarshallingMessageConverter - tbd
-
+- The `contentType` as a hint to help select the appropriate `MessageConverter`
 ### Notable Deprecations
  - JavaSerializationMessageConverter (DEPRECATED) - tbd
  - KryoMessageConverter (DEPRECATED) - tbd
