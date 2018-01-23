@@ -17,7 +17,8 @@
    - JavaSerializationMessageConverter (DEPRECATED) - tbd
    - KryoMessageConverter (DEPRECATED) - tbd
    - JsonUnmarshallingMessageConverter - tbd
-- The `contentType` as a hint to help select the appropriate `MessageConverter`
+- The `contentType` as a hint to help select the appropriate `MessageConverter`. For example, if payload is `byte[]` and argument is `Foo` which converter to use?
+
 ### Notable Deprecations
  - JavaSerializationMessageConverter (DEPRECATED) - tbd
  - KryoMessageConverter (DEPRECATED) - tbd
