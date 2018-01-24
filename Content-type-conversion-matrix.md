@@ -2,7 +2,7 @@
 This page documents the expectation one must have when producing and consuming messages via Spring Cloud Stream
 channel-based binders (i.e., Kafka, Rabbit)
 
-### Assumptions
+### Assumptions and expectations
 - The payloads of messages "on-the-wire" is represented as `byte[]` while "in-binder/in-jvm" it could be anything. 
   - _toMessage(..)_ -> `byte[]`
   - _fromMessage(..)_ -> `<?>` (specific to the nature of given _MessageConverter_)
