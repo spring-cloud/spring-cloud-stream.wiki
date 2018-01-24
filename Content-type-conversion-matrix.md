@@ -26,7 +26,7 @@ _application/octet-stream_
 | application/json                    | byte[], String, POJO (json friendly)   | application/json       |
 | text/*                              | byte[], String                         | text/* .               |
 | application/x-java-object           | byte[], POJO (Kryo)                    | text/* .               |
-| application/x-java-serialized-object| byte[]                                 | application/x-java-serialized-object|
+| application/x-java-serialized-object| byte[], POJO                                 | application/x-java-serialized-object|
 |application/octet-stream             | byte[]                                 |application/octet-stream|
 
 
