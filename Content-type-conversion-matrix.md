@@ -17,3 +17,8 @@ channel-based binders (i.e., Kafka, Rabbit)
  
 ### Supported Content-Types
 Below is the list of _content types_ supported by the provided _MessageConverters_
+
+- _application/json_
+- _application/x-java-object_ (must contain `type` attribute with FQN of the actual type: `application/x-java-object; type=foo.bar.MyClass`)
+- _application/x-java-serialized-object_
+- _application/x-spring-tuple_
