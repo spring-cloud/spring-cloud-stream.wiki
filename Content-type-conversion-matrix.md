@@ -15,3 +15,5 @@ channel-based binders (i.e., Kafka, Rabbit)
    - KryoMessageConverter (DEPRECATED) - tbd
    - JsonUnmarshallingMessageConverter - tbd
  
+### Supported Content-Types
+Below is the list of _content types_ supported by the provided _MessageConverters_
