@@ -7,6 +7,8 @@ channel-based binders (i.e., Kafka, Rabbit)
   - _toMessage(..)_ -> `byte[]`
   - _fromMessage(..)_ -> `<?>` (specific to the nature of given _MessageConverter_)
 - Binders perform _serialization_ (producer) and _deserialization_ (consumer) of payload from/to `byte[]` utilizing _MessageConverters_.
+- Content Type can be set on channel or as Message header
+- Content Type set as Message header takes precedence over content type set on channel
 
 ### Supported Content-Types
 Below is the list of _content types_ supported by the provided _MessageConverters_
