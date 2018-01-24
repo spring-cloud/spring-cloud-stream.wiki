@@ -15,6 +15,19 @@ channel-based binders (i.e., Kafka, Rabbit)
 Below is the list of _content types_ supported by the provided _MessageConverters_
 
 - _application/json_
-- _application/x-java-object_ (must contain `type` attribute with FQN of the actual type: `application/x-java-object; type=foo.bar.MyClass`)
-- _application/x-java-serialized-object_
-- _application/x-spring-tuple_
+_application/octet-stream_
+- _application/x-java-object_ (must contain `type` attribute with FQN of the actual type: `application/x-java-object; type=foo.bar.MyClass`) - ***DEPRECATED***
+- _application/x-java-serialized-object_ - ***DEPRECATED***
+- _application/x-spring-tuple_ - ***DEPRECATED***
+
+| Inbound content-type                | Supported Handler payload type         | Outbound content-type  |
+| :--------------------------------   |:--------------------------------------:|----------------------: |
+| -                                   | byte[], String, POJO (json friendly)   | application/json       |
+| application/json                    | byte[], String, POJO (json friendly)   | application/json       |
+| text/*                              | byte[], String                         | text/* .               |
+| application/x-java-object           | byte[], POJO (Kryo)                    | text/* .               |
+| application/x-java-serialized-object| byte[]                                 | application/x-java-serialized-object|
+|application/octet-stream             | byte[]                                 |application/octet-stream|
+
+
+
