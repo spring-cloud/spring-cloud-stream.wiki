@@ -4,8 +4,8 @@ channel-based binders (i.e., Kafka, Rabbit)
 
 ### Assumptions and expectations
 - The payloads of messages "on-the-wire" is represented as `byte[]` while "in-binder/in-jvm" it could be anything. 
-  - _toMessage(..)_ -> `byte[]`
-  - _fromMessage(..)_ -> `<?>` (specific to the nature of given _MessageConverter_)
+  - _toMessage(..)_ - `<T> -> byte[]` 
+  - _fromMessage(..)_ - `byte[] -> <T>` 
 - Binders perform _serialization_ (producer) and _deserialization_ (consumer) of payload to/from `byte[]` utilizing _MessageConverters_.
 - Default content-type is _application/json_
 - Content-type can be set per binding or as Message header
