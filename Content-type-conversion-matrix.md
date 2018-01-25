@@ -20,14 +20,15 @@ _application/octet-stream_
 - _application/x-java-serialized-object_ - ***DEPRECATED***
 - _application/x-spring-tuple_ - ***DEPRECATED***
 
-| Inbound content-type                | Supported Handler payload type         | Outbound content-type  |
-| :--------------------------------   |:--------------------------------------:|----------------------: |
-| -                                   | byte[], String, POJO (json friendly)   | application/json       |
-| application/json                    | byte[], String, POJO (json friendly)   | application/json       |
-| text/*                              | byte[], String                         | text/* .               |
+| Inbound content-type                | Supported Handler payload type         | Outbound content-type  | MessageConverter |
+| :--------------------------------   |:--------------------------------------:|----------------------: |:---------------- |
+| -                                   | byte[], String, POJO (json friendly)   | application/json       |ApplicationJsonMessageConverter|
+| application/json                    | byte[], String, POJO (json friendly)   | application/json       |ApplicationJsonMessageConverter|
+| text/*                              | byte[], String                         | text/* .               |ObjectStringMessageConverter|
 | application/x-java-object           | byte[], POJO (Kryo)                    | text/* .               |
-| application/x-java-serialized-object| byte[], POJO                                 | application/x-java-serialized-object|
+| application/x-java-serialized-object| byte[], POJO                           | application/x-java-serialized-object|
 |application/octet-stream             | byte[]                                 |application/octet-stream|
+
 
 
 
