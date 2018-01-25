@@ -23,15 +23,11 @@ _application/octet-stream_
 - _application/x-java-serialized-object_ - ***DEPRECATED***
 - _application/x-spring-tuple_ - ***DEPRECATED***
 
-| Inbound content-type                | Supported Handler argument type (all handlers support `Message<T>` as an argument type where `T` is the type)         | Outbound content-type  | MessageConverter |
-| :--------------------------------   |:--------------------------------------:|----------------------: |:---------------- |
-| -                                   | byte[], String, POJO (json friendly)   | application/json       |ApplicationJsonMessageConverter|
-| application/json                    | byte[], String, POJO (json friendly)   | application/json       |ApplicationJsonMessageConverter|
-| text/*                              | byte[], String                         | text/* .               |ObjectStringMessageConverter|
-| application/x-java-object           | byte[], POJO (Kryo)                    | text/* .               |
-| application/x-java-serialized-object| byte[], POJO                           | application/x-java-serialized-object|
-|application/octet-stream             | byte[]                                 |application/octet-stream|
-
-
-
-
+| Content-type                | Supported Handler argument type (all handlers support `Message<T>` as an argument type where `T` is the type)         | MessageConverter |
+| :--------------------------------   |:--------------------------------------:|:---------------- |
+| -                                   | byte[], String, POJO (json friendly)   |ApplicationJsonMessageConverter|
+| application/json                    | byte[], String, POJO (json friendly)   |ApplicationJsonMessageConverter|
+| text/*                              | byte[], String                         |ObjectStringMessageConverter|
+| application/x-java-object           | byte[], POJO (Kryo)                    |
+| application/x-java-serialized-object| byte[], POJO                           |
+|application/octet-stream             | byte[]                                 |
