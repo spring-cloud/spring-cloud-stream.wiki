@@ -6,9 +6,11 @@ channel-based binders (i.e., Kafka, Rabbit)
 - The payloads of messages "on-the-wire" is represented as `byte[]` while "in-binder/in-jvm" it could be anything. 
   - _toMessage(..)_ -> `byte[]`
   - _fromMessage(..)_ -> `<?>` (specific to the nature of given _MessageConverter_)
-- Binders perform _serialization_ (producer) and _deserialization_ (consumer) of payload from/to `byte[]` utilizing _MessageConverters_.
+- Binders perform _serialization_ (producer) and _deserialization_ (consumer) of payload tp/from `byte[]` utilizing _MessageConverters_.
 - Default content type is _application/json_
-- Content Type can be set on channel or as Message header
+- Content Type can be set per binding or as Message header
+    - ```--spring.cloud.stream.default.contentType=``` - default binding
+    - ```--spring.cloud.stream.bindings.<bindingName>.contentType=``` - per-binding name
 - Content Type set as Message header takes precedence over content type set on channel
 
 ### Supported Content-Types
