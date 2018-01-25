@@ -23,7 +23,7 @@ _application/octet-stream_
 - _application/x-java-serialized-object_ - ***DEPRECATED***
 - _application/x-spring-tuple_ - ***DEPRECATED***
 
-| Inbound content-type                | Supported Handler payload type         | Outbound content-type  | MessageConverter |
+| Inbound content-type                | Supported Handler argument type (all handlers support `Message<T>` as an argument type where `T` is the type)         | Outbound content-type  | MessageConverter |
 | :--------------------------------   |:--------------------------------------:|----------------------: |:---------------- |
 | -                                   | byte[], String, POJO (json friendly)   | application/json       |ApplicationJsonMessageConverter|
 | application/json                    | byte[], String, POJO (json friendly)   | application/json       |ApplicationJsonMessageConverter|
