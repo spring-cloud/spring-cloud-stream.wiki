@@ -12,7 +12,7 @@ channel-based binders (i.e., Kafka, Rabbit)
     - ```--spring.cloud.stream.default.contentType=``` - default binding
     - ```--spring.cloud.stream.bindings.<bindingName>.contentType=``` - per-binding name
 - Content-type set as Message header takes precedence over content-type set per binding
-- Content-type headers are ***NOT*** propagated to preserve flexibility of (re)setting in/out content-type at the handler level (via MessageHeaders) or binding level.
+- Content-type headers are ***NOT*** propagated to preserve flexibility of (re)setting in/out content-type at the handler level (via MessageHeaders) or binding level. This means that the content set on the inbound binding or inbound message header will not be propagated to the outbound message and instead must be explicitly set on the outbound binding and/or message header.
 
 ### Supported Content-Types
 Below is the list of _content types_ supported by the provided _MessageConverters_
@@ -28,6 +28,6 @@ _application/octet-stream_
 | -                                   | byte[], String, POJO (json friendly)   |ApplicationJsonMessageConverter|
 | application/json                    | byte[], String, POJO (json friendly)   |ApplicationJsonMessageConverter|
 | text/*                              | byte[], String                         |ObjectStringMessageConverter|
-| application/x-java-object           | byte[], POJO (Kryo)                    |
-| application/x-java-serialized-object| byte[], POJO                           |
-|application/octet-stream             | byte[]                                 |
+| application/x-java-object           | byte[], POJO (Kryo)                    |KryoMessageConverter
+| application/x-java-serialized-object| byte[], POJO                           |JavaSerializationMessageConverter
+| application/octet-stream            | byte[]                                 |ByteArrayMessageConverter
