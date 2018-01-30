@@ -51,11 +51,17 @@ StreamListenerMethodSetupOrchestrator is an API hook that allows downstream bind
 
 The default `StreamListenerAnnotationBeanPostProcessor` behaves in a strict manner enforcing various rules and validations. For example, it doesn't allow to have `SendTo` annotation with multiple destinations or multiple `Output` annotations present on a method annotated with `StreamListener`. There might be use cases in which a method needs to return a collection type or an array. Then, based on some rules it wants to send the data to multiple destinations through various bindings. If we rely on the default `StreamListenerAnnotationBeanPostProcessor` it is not possible to have this behavior for the `StreamListener` methods in a natural way. There is an extension mechanism already provided by the bean post processor to enhance the behavior, but this is not sufficient to satisfy this use case as the default validations still apply. 
 
+**Contract for StreamListenerSetupMethodOrchestrator**
+
 Here is the contract of the [StreamListenerSetupMethodOrchestrator interface](https://github.com/spring-cloud/spring-cloud-stream/blob/master/spring-cloud-stream/src/main/java/org/springframework/cloud/stream/binding/StreamListenerSetupMethodOrchestrator.java)
+
+**Implemenation Details**
 
 On the inbound side, the interface provides a default implementation which is equivalent to the current existing behavior, with the exception that this method is now available to be overridden by a potential downstream implementation. The main change though is introduced with the following methods.
 ```
 boolean supports(Method method)
 void orchestrateStreamListenerSetupMethod(StreamListener streamListener, Method method, Object bean)
 ```
-The `supports` method takes a method and checks if the implementation can support orchestrating this method. The `orchestrateStreamListenerSetupMethod` allows an implementer to orchestrate the method in such a way that the default outbound adapting is customized. For instance, the implementation can allow to have multiple bindings/destinations on the outbound side.  
+The `supports` method takes a method and checks if the implementation can support orchestrating this method. The `orchestrateStreamListenerSetupMethod` allows an implementer to orchestrate the method by altering method invocation strategies. For instance, the implementation can allow having multiple bindings/destinations on the outbound side, change the way the method is invoked etc.
+
+There is a default internal implementation provided for the framework that is part of the `StreamListenerAnnotationBeanPostProcessor`. This implementation is not for extension or used outside of this bean post processor. By default, this internal implementation supports any method that's annotated with `StreamListener` and therefore is used out of the box. However, if the user provides an implementation - bet it either as part of a binder implementation or a new type of target type adapter (such as the Kafka Streams target type) - and register it as a Spring bean in the `ApplicationContext`, in that case, this bean is checked to see if the `StreamListener` method can be invoked using this implementation of the `StreamListenerSetupMethodOrchestrator`. 
