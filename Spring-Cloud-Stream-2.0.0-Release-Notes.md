@@ -41,7 +41,7 @@ public AlwaysStringKryoMessageConverter kryoOverrideMessageConverter() {
 
 ### StreamListener Infrastructure enhancements
 
-StreamLisener annotation post processor (`StreamListenerAnnotationBeanPostProcessor`) behavior is enhanced in 2.0 to address the needs of downstream implementations. This section only primarily applies to changes at the framework level (i.e. a new Binder requires a different behavior from the post processor). In a normal context, the users don't have to deal with these type of changes. 
+StreamLisener annotation post processor (`StreamListenerAnnotationBeanPostProcessor`) behavior is enhanced in 2.0 to address the needs of downstream implementations. This section is primarily applied to changes at the framework level (i.e. a new Binder requires a different behavior from the post processor). In a normal context, the users don't have to deal with these type of changes. 
 
 #### StreamListenerSetupMethodOrchestrator 
 
