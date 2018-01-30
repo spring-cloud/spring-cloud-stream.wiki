@@ -8,7 +8,7 @@
 ### Content Type
 
 - Default Content type is set to ```application/json``` which needs to be taken into consideration when migrating 1.3 application and/or operating in the mixed mode (i.e., 1.3 producer -> 2.0 consumer).
-- Messages with textual payloads and "contentType" `text/*` or `*/json` will be converted to ```Message<String>``` to maintain the behavioral compatibility with previous version of the framework. Message's payload will still be converted to the appropriate argument type by the argument resolvers (```MessageConverter```'s) if such argument is not a `String` (i.e., POJO) essentially resulting in secondary conversion which is not necessary for most cases. We are considering a flag to override this behavior to avoid secondary conversion.
+- Messages with textual payloads and "contentType" `text/*` or `*/json` will be converted to ```Message<String>``` to maintain the behavioral compatibility with the previous version of the framework. Message's payload will still be converted to the appropriate argument type by the argument resolvers (```MessageConverter```'s) if such argument is not a `String` (i.e., POJO) essentially resulting in secondary conversion which is not necessary for most cases. We are considering a flag to override this behavior to avoid secondary conversion.
 - [TODO:Add to the DOC] `@StreamMessageConverter` - to define custom `MessageConverter`'s used by argument resolvers. Added to the top of the list of existing MessageConverters
 - List of MessageConverter's configured by default (in order):
    - TupleJsonMessageConverter - tbd
@@ -38,3 +38,24 @@ public AlwaysStringKryoMessageConverter kryoOverrideMessageConverter() {
 	return new AlwaysStringKryoMessageConverter(MimeType.valueOf("application/x-java-object"));
 }
 ```
+
+### StreamListener Infrastructure enhancements
+
+StreamLisener annotation post processor (`StreamListenerAnnotationBeanPostProcessor) behavior is enhanced in 2.0 to address the needs of downstream implementations. This section only primarily applies to changes at the framework level (i.e. a new Binder requires a different behavior from the post processor). In a normal context, the users don't have to deal with these type of changes. 
+
+#### StreamListenerSetupMethodOrchestrator 
+
+StreamListenerMethodSetupOrchestrator is an API hook that allows downstream binder implementations or applications to inject custom strategies to alter the default StreamListener adapter method invocations.
+
+**Primary motivations for the new API**
+
+The default `StreamListenerAnnotationBeanPostProcessor` behaves in a strict manner enforcing various rules and validations. For example, it doesn't allow to have `SendTo` annotation with multiple destinations or multiple `Output` annotations present on a method annotated with `StreamListener`. There might be use cases in which a method needs to return a collection type or an array. Then, based on some rules it wants to send the data to multiple destinations through various bindings. If we rely on the default `StreamListenerAnnotationBeanPostProcessor` it is not possible to have this behavior for the `StreamListener` methods in a natural way. There is an extension mechanism already provided by the bean post processor to enhance the behavior, but this is not sufficient to satisfy this use case as the default validations still apply. 
+
+Here is the contract of the [StreamListenerSetupMethodOrchestrator interface](https://github.com/spring-cloud/spring-cloud-stream/blob/master/spring-cloud-stream/src/main/java/org/springframework/cloud/stream/binding/StreamListenerSetupMethodOrchestrator.java)
+
+On the inbound side, the interface provides a default implementation which is equivalent to the current existing behavior, with the exception that this method is now available to be overridden by a potential downstream implementation. The main change though is introduced with the following methods.
+```
+boolean supports(Method method)
+void orchestrateStreamListenerSetupMethod(StreamListener streamListener, Method method, Object bean)
+```
+The `supports` method takes a method and checks if the implementation can support orchestrating this method. The `orchestrateStreamListenerSetupMethod` allows an implementer to orchestrate the method in such a way that the default outbound adapting is customized. For instance, the implementation can allow to have multiple bindings/destinations on the outbound side.  
