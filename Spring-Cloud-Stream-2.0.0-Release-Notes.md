@@ -18,6 +18,7 @@
    - KryoMessageConverter (DEPRECATED) - tbd
    - JsonUnmarshallingMessageConverter - tbd
 - The `contentType` as a hint to help select the appropriate `MessageConverter`. For example, if payload is `byte[]` and argument is `Foo` which converter to use?
+- Add note about the behavior of `@Transformer` around header propagation bug (unless SI fix is available before the release)
 
 ### Notable Deprecations
  - JavaSerializationMessageConverter (DEPRECATED) - tbd
