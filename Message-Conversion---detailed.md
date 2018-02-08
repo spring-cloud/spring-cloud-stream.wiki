@@ -2,8 +2,10 @@
 Data transformation is one of the fundamental features of any Microservices architecture. In Spring Cloud Stream such data is represented via Spring Message. 
 
 At various points of the Message flow a Messages may need to be transformed (converted). This is required for the following _two reasons_:
-1. To convert ***incoming*** Messages to match the signature of the application provided Message Handler and its operation.
-2. To convert ***outgoing*** Message to the signature of the next Message Handler (in the event there is some internal flow) or to the _wire format_ governed by the binder (typically `byte[]`)
+1. To convert ***incoming*** Messages from the _wire format_ to match the signature of the application provided Message Handler and its operation.
+2. To convert ***outgoing*** Message to the signature of the next Message Handler (in the event there is some internal flow) or to the _wire format_ governed by the binder.
+
+The _wire format_ is typically `byte[]`.
 
 In Spring Cloud Stream Message transformation is done via `org.springframework.messaging.converter.MessageConverter`.
 
