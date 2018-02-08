@@ -5,7 +5,7 @@ At various points of the Message flow a Messages may need to be transformed (con
 1. To convert ***incoming*** Messages from the _wire format_ to match the signature of the application provided Message Handler and its operation.
 2. To convert ***outgoing*** Message to the signature of the next Message Handler (in the event there is some internal flow) or to the _wire format_.
 
-The _wire format_ is typically `byte[]` and is governed by the binder..
+The _wire format_ is typically `byte[]` and is governed by the binder.
 
 In Spring Cloud Stream Message transformation is done via `org.springframework.messaging.converter.MessageConverter`.
 
