@@ -5,3 +5,4 @@ This page is intended to maintain notes on architecture, approaches and design d
 #### Message Conversion
 * [[General Notes]]
 * [[Kryo/Java Serialization Notes]]
+* [[Message Conversion - detailed]]
