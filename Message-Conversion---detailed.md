@@ -5,6 +5,8 @@ At various points of the Message flow a Messages may need to be transformed (con
 1. To convert ***incoming*** Messages to match the signature of the application provided Message Handler and its operation.
 2. To convert ***outgoing*** Message to the signature of the next Message Handler (in the event there is some internal flow) or to the _wire format_ governed by the binder (typically `byte[]`)
 
+In Spring Cloud Stream Message transformation is done via `org.springframework.messaging.converter.MessageConverter`s.
+
 #### Summary
 Below is the summary (in steps with details to follow) of a typical Message flow and the transformation(s) it goes through described using a _Processor_ stereotype which is both _consumer_ and _producer_ of Messages:
 
@@ -20,8 +22,8 @@ While the above steps describe major state changes some of them are optional. So
 
 #### Details
 
-1. The message is received by the binder and sent to an internal input channel (e.g., `Processor.INPUT`) in the _wire format_ - payload is ***always*** represented as `byte[]`. 
-2. The internal input channel is pre-configured with channel interceptor which injects the incoming Message with the `contentType` header ***if and only if*** the incoming Message doesn't already have a `contentType` header set. This is required to ensure that downstream Message conversion can take `contentType` into consideration if needed(more on this later). The injected `contentType` comes from the content type set per individual destination binding with `application/json` being the ***default content type***. <br>
+1. The _incoming_ Message is received by the binder and sent to an internal input channel (e.g., `Processor.INPUT`) in the _wire format_ - payload is ***always*** represented as `byte[]`. 
+2. The internal input channel is pre-configured with channel interceptor which injects the _incoming_ Message with the `contentType` header ***if and only if*** the _incoming_ Message doesn't already have a `contentType` header set. This is required to ensure that downstream Message conversion can take `contentType` into consideration if needed(more on this later). The injected `contentType` comes from the content type set per individual destination binding with `application/json` being the ***default content type***. <br>
 For example, `spring.cloud.stream.bindings.myInput.contentType=foo/bar` sets the content type `foo/bar` for `myInput` destination binding. This means that every incoming Message will be injected with `contentType=foo/bar` Message header unless such Message already contained `contentType` header. In other words _"header provided `contentType` supersedes binding `contentType`"_. 
 3. Now, with the help of `HandlerMethodArgumentResolvers` and preconfigured and/or user provided `MessageConverters` the incoming Message is converted to fit the signature of the application provided Message handler method (e.g., `public Foo process(Bar bar){..}`). Such handler method(s) are typically annotated with one of `@StreamListener`, `@ServiceActivator`, `@Transformer` etc. Of course if such method takes Message as its input argument no conversion will be performed. This is where `contentType` may be required by some of the pre-configured and/or user provided `MessageConverters` and action in step-2 guarantees that such message ***always*** has it available via `contentType` header.
 4. Handler method is invoked and the process of creating an outgoing Message from the return value of the handler method begins.
