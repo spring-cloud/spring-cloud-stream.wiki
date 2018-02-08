@@ -12,7 +12,7 @@ In Spring Cloud Stream Message transformation is done via `org.springframework.m
 #### Summary
 Below is the summary (in steps with details to follow) of a typical Message flow and the transformation(s) it goes through described using a _Processor_ stereotype which is both _consumer_ and _producer_ of Messages:
 
-1. _***Receive Spring Message in wire format***_ - payload is byte[]
+1. _***Receive Spring Message in wire format***_ 
 2. _***Inject 'contentType' header into Spring Message***_ 
 3. _***Convert Spring Message to the signature of the application supplied MessageHandler***_
 4. _***Invoke application supplied MessageHandler***_ 
