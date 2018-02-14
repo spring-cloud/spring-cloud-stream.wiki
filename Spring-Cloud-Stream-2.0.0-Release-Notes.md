@@ -74,3 +74,26 @@ There is a default internal [implementation](https://github.com/spring-cloud/spr
 * Many classes those had `KStream` in its name are replaced with `KafkaStreams`(Details below)
 * Many classes are removed from the public API to internal starting with 2.0.0.RC1 (Details below)
 * All the properties that required `kstream` will need `kafka.streams` starting from 2.0.0.RC1. For example, earlier it was - `spring.cloud.stream.kstream.binder.*` or `spring.cloud.stream.kstream.bindings.*`, but now they are `spring.cloud.stream.kafka.streams.binder.*` and `spring.cloud.stream.kafka.streams.bindings.*` respectively.
+
+### Classes Renamed or Removed.
+The following classes are renamed of removed starting with 2.0.0.RC1
+
+* Package `org.springframework.cloud.stream.binder.kstream` -> `org.springframework.cloud.stream.binder.kafka.streams`
+* Package `org.springframework.cloud.stream.binder.kstream.annotations` -> `org.springframework.cloud.stream.binder.kafka.streams.annotations`
+
+* `KStreamProcessor` -> `KafkaStreamsProcessor`
+* `KStreamBinderConfiguration` -> `KafkaStreamsBinderConfiguration`
+* `KStreamBinderSupportAutoConfiguration` -> `KafkaStreamsBinderSupportAutoConfiguration`
+* `KStreamApplicationSupportAutoConfiguration` -> `KafkaStreamsApplicaitonSupportAutoConfiguration`
+* `KStreamApplicationSupportProperties` -> `org.springframework.cloud.stream.binder.kafka.streams.properties.KafkaStreamsApplicationSupportProperties`
+* `KStreamBindingProperties` -> `org.springframework.cloud.stream.binder.kafka.streams.properties.KafkaStreamsBindingProperties`
+* `KStreamCommonProperties` (Class removed)
+* `KStreamConsumerProperties` -> `org.springframework.cloud.stream.binder.kafka.streams.properties.KafkaStreamsConsumerProperties`
+* `KStreamProducerProperties` -> `org.springframework.cloud.stream.binder.kafka.streams.properties.KafkaStreamsProducerProperties`
+* `KStreamExtendedBindingProperties` -> `org.springframework.cloud.stream.binder.kafka.streams.properties.KafkaStreamsExtendedBindingProperties`
+* `KStreamBinder` (No longer available as a public class)
+* `KStreamBoundElementFactory` (No longer available as a public class)
+* `KStreamListenerParameterAdapter` (No longer available as a public class)
+* `KStreamStreamListenerResultAdapter` (No longer available as a public class)
+
+All the availble properties through the kafka streams binder, please refer to the reference docs. 
