@@ -66,3 +66,11 @@ void orchestrateStreamListenerSetupMethod(StreamListener streamListener, Method 
 The `supports` method takes a method and checks if the implementation can support orchestrating this method. The `orchestrateStreamListenerSetupMethod` allows an implementer to orchestrate the method by altering method invocation strategies. For instance, the implementation can allow having multiple bindings/destinations on the outbound side, change the way the method is invoked etc.
 
 There is a default internal [implementation](https://github.com/spring-cloud/spring-cloud-stream/blob/master/spring-cloud-stream/src/main/java/org/springframework/cloud/stream/binding/StreamListenerAnnotationBeanPostProcessor.java#L330) provided for the framework that is part of the `StreamListenerAnnotationBeanPostProcessor`. This implementation is not for extension or used outside of this bean post processor. By default, this internal implementation supports any method that's annotated with `StreamListener` and therefore is used out of the box. However, if the user provides an implementation - be it either as part of a binder implementation or a new type of target type adapter (such as the Kafka Streams target type) - and register it as a Spring bean in the `ApplicationContext`, in that case, this bean is checked to see if the `StreamListener` method can be invoked using this implementation of the `StreamListenerSetupMethodOrchestrator`. 
+
+
+### Structural changes in the Kafka Streams binder
+
+* Binder will be called `spring-cloud-stream-binder-kafka-streams` starting with Elmhurst.RC1 (2.0.0.RC1 of the binder)
+* Many classes those had `KStream` in its name are replaced with `KafkaStreams`(Details below)
+* Many classes are removed from the public API to internal starting with 2.0.0.RC1 (Details below)
+* All the properties that required `kstream` will need `kafka.streams` starting from 2.0.0.RC1. For example, earlier it was - `spring.cloud.stream.kstream.binder.*` or `spring.cloud.stream.kstream.bindings.*`, but now they are `spring.cloud.stream.kafka.streams.binder.*` and `spring.cloud.stream.kafka.streams.bindings.*` respectively.
