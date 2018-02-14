@@ -68,7 +68,7 @@ The `supports` method takes a method and checks if the implementation can suppor
 There is a default internal [implementation](https://github.com/spring-cloud/spring-cloud-stream/blob/master/spring-cloud-stream/src/main/java/org/springframework/cloud/stream/binding/StreamListenerAnnotationBeanPostProcessor.java#L330) provided for the framework that is part of the `StreamListenerAnnotationBeanPostProcessor`. This implementation is not for extension or used outside of this bean post processor. By default, this internal implementation supports any method that's annotated with `StreamListener` and therefore is used out of the box. However, if the user provides an implementation - be it either as part of a binder implementation or a new type of target type adapter (such as the Kafka Streams target type) - and register it as a Spring bean in the `ApplicationContext`, in that case, this bean is checked to see if the `StreamListener` method can be invoked using this implementation of the `StreamListenerSetupMethodOrchestrator`. 
 
 
-### Structural changes in the Kafka Streams binder
+#### Structural changes in the Apache Kafka Streams binder
 
 * Binder will be called `spring-cloud-stream-binder-kafka-streams` starting with Elmhurst.RC1 (2.0.0.RC1 of the binder)
 * Many classes those had `KStream` in its name are replaced with `KafkaStreams`(Details below)
