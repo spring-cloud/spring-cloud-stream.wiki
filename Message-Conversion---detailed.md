@@ -33,3 +33,7 @@ For example, `spring.cloud.stream.bindings.myInput.contentType=text/plain` sets 
    - ***The handler method returned a Message with `contentType` header***. The headers-set `contentType` is used to convert a `Message` back to the wire format. The set `contentType` header is retained in the outgoing Message.
    - ***The handler method returned a Message without `contentType` header***. This means that the binding `contentType` is used to convert the `Message` back to the wire format, but the outgoing Message does NOT have any `contentType` header set.
    - ***The handler method returned non-Message - POJO***. This means that the binding `contentType` is used to convert the `Message` back to the wire format, but the outgoing Message does NOT have any `contentType` header set.
+
+NOTE: explain the behavior change for typeless handlers such as:
+`handle(Message<?> message)` vs `handle(Message<byte[]> message)` OR
+`handle(Object val)` vs `handle(byte[] val)` (edited)
