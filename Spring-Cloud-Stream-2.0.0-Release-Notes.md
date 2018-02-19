@@ -7,7 +7,7 @@
 
 ### Retry Template 
 
-. . .is now injectable (see #858) - fill in
+. . .is now injectable https://github.com/spring-cloud/spring-cloud-stream/issues/858 - fill in
 
 ### Content Type
 
