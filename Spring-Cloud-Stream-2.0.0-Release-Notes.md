@@ -5,7 +5,9 @@
 
 ## Notable changes, enhancements and improvements
 
-### Retry Template is now injectable (see #858) - fill in
+### Retry Template 
+
+. . .is now injectable (see #858) - fill in
 
 ### Content Type
 
