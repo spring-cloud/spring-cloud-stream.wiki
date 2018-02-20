@@ -24,6 +24,9 @@
 - The `contentType` as a hint to help select the appropriate `MessageConverter`. For example, if payload is `byte[]` and argument is `Foo` which converter to use?
 - Add note about the behavior of `@Transformer` around header propagation bug (unless SI fix is available before the release)
 
+### ServiceActivator vs. StreamListener 
+- there is still an issue with regard to consistency when dealing with json payloads and collections `public List<Employee<Person>> echo(List<Employee<Person>> value)`
+
 ### Notable Deprecations
  - JavaSerializationMessageConverter (DEPRECATED) - tbd
  - KryoMessageConverter (DEPRECATED) - tbd
