@@ -9,6 +9,16 @@
 
 . . .is now injectable https://github.com/spring-cloud/spring-cloud-stream/issues/858 - fill in
 
+### Actuator Endpoint for Bindings
+
+Stop: `curl -H "Content-Type: application/json" -X POST http://localhost:8080/actuator/bindings/stop/inOne`
+
+Start: `curl -H "Content-Type: application/json" -X POST http://localhost:8080/actuator/bindings/start/inOne`
+
+. . . where `inOne` is the channel name.
+
+The `http://localhost:8080/actuator/bindings/` (GET) will display the list of existing bindings
+
 ### Content Type
 
 - Default Content type is set to ```application/json``` which needs to be taken into consideration when migrating 1.3 application and/or operating in the mixed mode (i.e., 1.3 producer -> 2.0 consumer).
