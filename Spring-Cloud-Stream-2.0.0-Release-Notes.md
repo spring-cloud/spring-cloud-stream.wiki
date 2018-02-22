@@ -5,6 +5,23 @@
 
 ## Notable changes, enhancements and improvements
 
+### Web
+Given https://github.com/spring-cloud/spring-cloud-stream/commit/0463f7939d654138d955d9897ae2d27a82fea67f
+web is no longer included, so users can switch manually between Tomcat and Netty by simply switching dependencies
+```
+<dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+```
+and
+```
+<dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-webflux</artifactId>
+</dependency>
+```
+
 ### Retry Template 
 
 . . .is now injectable https://github.com/spring-cloud/spring-cloud-stream/issues/858 - fill in
