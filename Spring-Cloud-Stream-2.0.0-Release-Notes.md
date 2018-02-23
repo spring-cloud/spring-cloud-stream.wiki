@@ -5,6 +5,10 @@
 
 ## Notable changes, enhancements and improvements
 
+### New Test Binder
+Binder backed by Spring Integration
+https://github.com/spring-cloud/spring-cloud-stream/pull/1241
+
 ### Web
 Given https://github.com/spring-cloud/spring-cloud-stream/commit/0463f7939d654138d955d9897ae2d27a82fea67f
 web is no longer included, so users can switch manually between Tomcat and Netty by simply switching dependencies
