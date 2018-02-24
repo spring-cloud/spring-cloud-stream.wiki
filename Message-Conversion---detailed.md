@@ -33,6 +33,7 @@ For example, `spring.cloud.stream.bindings.myInput.contentType=text/plain` sets 
    - ***The handler method returned a Message with `contentType` header***. The headers-set `contentType` will be used to convert a `Message` back to the wire format.
    - ***The handler method returned a Message without `contentType` header***. The binding `contentType` will be used to convert the `Message` back to the wire format.
    - ***The handler method returned non-Message - POJO***. The binding `contentType` will be used to convert the `Message` back to the wire format.
+6. The value returned by the handler method is converted back into Spring `Message` if and only if the return value
 
 NOTE: explain the behavior change for typeless handlers such as:
 `handle(Message<?> message)` vs `handle(Message<byte[]> message)` OR
