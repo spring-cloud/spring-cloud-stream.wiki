@@ -38,4 +38,6 @@ NOTE: explain the behavior change for typeless handlers such as:
 `handle(Message<?> message)` vs `handle(Message<byte[]> message)` OR
 `handle(Object val)` vs `handle(byte[] val)` (edited)
 
-NOTE: explain `spring.cloud.stream.bindings.input/output.contentType` and `spring.cloud.stream.default.contentType` and their relationship to the in/out interceptors as well as the default content type which affects both interceptors. However output message will ONLY have content type set in header IF user set it manually. Nothing is propagated betwen input/output
+NOTE: explain `spring.cloud.stream.bindings.input/output.contentType` and `spring.cloud.stream.default.contentType` and their relationship to the in/out interceptors as well as the default content type which affects both interceptors. However output message will ONLY have content type set in header IF user set it manually. Nothing is propagated between input/output
+
+NOTE: cover the fact that MessageConverter.toMessage could be used to set `contentType`. Ofter used to communicate additional information via `contentType` attributes (e.g., contentType="foo/bar;name=oleg"
