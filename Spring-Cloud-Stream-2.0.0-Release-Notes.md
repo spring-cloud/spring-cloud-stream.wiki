@@ -55,6 +55,10 @@ The `http://localhost:8080/actuator/bindings/` (GET) will display the list of ex
 - The `contentType` as a hint to help select the appropriate `MessageConverter`. For example, if payload is `byte[]` and argument is `Foo` which converter to use?
 - Add note about the behavior of `@Transformer` around header propagation bug (unless SI fix is available before the release)
 
+NOTE: explain the behavior change for typeless handlers such as:
+handle(Message<?> message) vs handle(Message<byte[]> message) OR
+handle(Object val) vs handle(byte[] val) (edited)
+
 ### ServiceActivator vs. StreamListener 
 - there is still an issue with regard to consistency when dealing with json payloads and collections `public List<Employee<Person>> echo(List<Employee<Person>> value)`
 
