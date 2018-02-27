@@ -26,6 +26,16 @@ and
 </dependency>
 ```
 
+### Actuator
+- optional, requires web (above) and 
+```
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-actuator</artifactId>
+    <optional>true</optional>
+</dependency>
+```
+
 ### Retry Template 
 
 . . .is now injectable https://github.com/spring-cloud/spring-cloud-stream/issues/858 - fill in
