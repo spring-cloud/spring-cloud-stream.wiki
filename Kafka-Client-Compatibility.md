@@ -25,4 +25,3 @@ Depending on the selected release-combination, the dependent projects will be re
 | spring-integration-core              | 4.3.13.RELEASE or higher       |
 | spring-integration-jmx               | 4.3.13.RELEASE or higher       |
 | kafka_2.11                           | (same version as kafka-clients)|
-| spring-integration-kafka             | 2.3.0.RELEASE or higher        |
