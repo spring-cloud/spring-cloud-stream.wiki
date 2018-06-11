@@ -82,7 +82,9 @@ handle(Object val) vs handle(byte[] val) (edited)
 - [TODO: ensure error is thrown at init] `partitionCount` must be accompanied by 'partitionKeyExtractor' otherwise it's an error
 
 TODO 1.3 to 2.0 need migration pass for KryoConversion see #1142
-   - Actually consider section on overriding MessageCopnverters since by simply configuring `@StreamMessageConverter` and placing it ahead of existing one for the targeted content type one can accomplish override
+
+### Overriding MessageConverters
+   - When upgrading from 1.3 to 2.0, it is possible to override MessageConverters by simply configuring `@StreamMessageConverter` and annotating the targeted content type:
 
 ```
 @Bean
@@ -91,6 +93,7 @@ public AlwaysStringKryoMessageConverter kryoOverrideMessageConverter() {
 	return new AlwaysStringKryoMessageConverter(MimeType.valueOf("application/x-java-object"));
 }
 ```
+This can also be used to consume messages with a MessageConverter of type "avro/bytes".
 
 ### StreamListener Infrastructure enhancements
 
