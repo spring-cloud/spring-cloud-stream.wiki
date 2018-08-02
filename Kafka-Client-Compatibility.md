@@ -12,6 +12,7 @@ Depending on the selected release-combination, the dependent projects will be re
 
 **Notes:**
 
+- Older versions of boot (<= 1.5) pull in spring-kafka 1.1.x by default; all users are recommended to override the spring-kafka version to the latest 1.3.x version.
 - <sup>(*)</sup> The 2.0.x Kafka-binder uses the pure java `AdminClient` to provision topics and supports native headers. 
 - The 1.x.x client can communicate with a 0.11.x.x broker (which also supports headers).
 - When using with a 0.11.x.x broker, topics can be provisioned, but the number of partitions cannot be automatically adjusted up. To increase the number of topics, you must use the kafka tools instead. The property `spring.cloud.stream.kafka.binder.auto-add-partitions` must be `false` (default).
