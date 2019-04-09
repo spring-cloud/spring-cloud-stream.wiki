@@ -6,3 +6,4 @@ This page is intended to maintain notes on architecture, approaches and design d
 * [[General Notes]]
 * [[Kryo/Java Serialization Notes]]
 * [[Message Conversion - detailed]]
+* [[1405 - Mixed @EnableBinding configuration]]
