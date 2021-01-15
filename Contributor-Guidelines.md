@@ -51,7 +51,7 @@ _you should now see 'upstream' in addition to 'origin' where 'upstream' is the S
 7. `git branch -a`
 _you should see branches on origin as well as upstream, including 'master'_
 
-== A Day in the Life of a Contributor
+### A Day in the Life of a Contributor
 
 * _Always_ work on topic branches (Typically use the GitHub issue ID as the branch name).
   - For example, to create and switch to a new branch for issue 123: `git checkout -b GH-123`
@@ -63,15 +63,15 @@ _you should see branches on origin as well as upstream, including 'master'_
 * If you want to collaborate with another contributor, have them fork your repository (add it as a remote) and `git fetch <your-username>` to grab your branch.
 Alternatively, they can use `git fetch --all` to sync their local state with all of their remotes.
 * If you grant that collaborator push access to your repository, they can even apply their changes to your branch.
-* When ready for your contribution to be reviewed for potential inclusion in the master branch of the canonical `spring-integration` repository (what you know as 'upstream'), issue a pull request to the SpringSource repository (for more detail, see https://help.github.com/articles/using-pull-requests/[Using pull requests]).
+* When ready for your contribution to be reviewed for potential inclusion in the master branch of the canonical `spring-integration` repository (what you know as 'upstream'), issue a pull request to the SpringSource repository (for more detail, see [Using pull requests](https://help.github.com/articles/using-pull-requests/)).
 * The project lead may merge your changes into the upstream master branch as-is, he may keep the pull request open yet add a comment about something that should be modified, or he might reject the pull request by closing it.
 * A prerequisite for any pull request is that it will be cleanly merge-able with the upstream master's current state.
 **This is the responsibility of any contributor.**
 If your pull request cannot be applied cleanly, the project lead will most likely add a comment requesting that you make it merge-able.
-For a full explanation, see https://git-scm.com/book/en/Git-Branching-Rebasing[the Pro Git section on rebasing].
+For a full explanation, see [the Pro Git section on rebasing](https://git-scm.com/book/en/Git-Branching-Rebasing).
 As stated there: _"> Often, you’ll do this to make sure your commits apply cleanly on a remote branch — perhaps in a project to which you’re trying to contribute but that you don’t maintain."_
 
-== Keeping your Local Code in Sync
+### Keeping your Local Code in Sync
 
 * As mentioned above, you should always work on topic branches (since 'master' is a moving target). However, you do want to always keep your own 'origin' master branch in synch with the 'upstream' master.
 * Within your local working directory, you can sync up all remotes' branches with: `git fetch --all`
@@ -83,14 +83,14 @@ As stated there: _"> Often, you’ll do this to make sure your commits apply cle
     - Then: `git pull upstream master`
     - Switch back to the topic branch: `git checkout GH-123` (no -b needed since the branch already exists)
     - Rebase the topic branch to minimize the distance between it and your recently synced master branch: `git rebase master`
-(Again, for more detail see https://git-scm.com/book/en/Git-Branching-Rebasing[the Pro Git section on rebasing]).
+(Again, for more detail see [the Pro Git section on rebasing](https://git-scm.com/book/en/Git-Branching-Rebasing)).
 * **Note** While it is generally recommended to __not__ re-write history by using `push --force`, and we do not do this on `master` (and release) branches in the main repo, we require topic branches for pull requests to be rebased before merging, in order to maintain a clean timeline and avoid "merge" commits.
 * If, while rebasing for the merge, we find significant conflicts, we may ask you to rebase and `push --force` to your topic branch after resolving the conflicts.
 * Assuming your pull request is merged into the 'upstream' master, you will end up pulling that change into your own master eventually and, at that time, you may decide to delete the topic branch from your local repository and your fork (origin) if you pushed it there.
     - to delete the local branch: `git branch -d GH-123`
     - to delete the branch from your origin: `git push origin :GH-123`
 
-== Maintain a linear commit history
+### Maintain a linear commit history
 
 When merging to master, the project __always__ uses fast-forward merges.
 As discussed above, when issuing pull requests, please ensure that your commit history is linear.
@@ -120,11 +120,11 @@ This command, will provide the following output, which in this case shows a nice
 If you see intersecting lines, that usually means that you forgot to rebase you branch.
 As mentioned earlier, **please rebase against master** before issuing a pull request.
 
-== Follow the Code Style
+### Follow the Code Style
 
-Please, follow with the https://github.com/spring-projects/spring-integration/wiki/Spring-Integration-Framework-Code-Style[Spring Integration Code Style].
+Please, follow with the [Code Style](https://github.com/spring-projects/spring-integration/wiki/Spring-Integration-Framework-Code-Style).
 
-== Use `@since` tags
+### Use `@since` tags
 
 Use `@since` tags for newly-added public API types and methods e.g.
 
@@ -141,7 +141,7 @@ Use `@since` tags for newly-added public API types and methods e.g.
  */
 ----
 
-== Use `@author` tags
+### Use `@author` tags
 
 Use `@author` tag with your real name, when you change any class e.g.
 
@@ -155,19 +155,19 @@ Use `@author` tag with your real name, when you change any class e.g.
 ----
 
 
-== Submit JUnit test cases for all behavior changes
+### Submit JUnit test cases for all behavior changes
 
 Search the codebase to find related unit tests and add additional `@Test` methods within.
 It is also acceptable to submit test cases on a per GH issue basis.
 
-== Squash commits
+### Squash commits
 
 Use `git rebase --interactive`, `git add --patch` and other tools to "squash" multiple commits into atomic changes.
 In addition to the man pages for git, there are many resources online to help you understand how these tools work.
 However we do recommend to do this only for the first commit in the PR.
 All the subsequent commits added after review should preserve the history for better context of the previous and current changes.
 
-== Use your real name in git commits
+### Use your real name in git commits
 
 Please configure git to use your real first and last name for any commits you intend to submit as pull requests.
 For example, this is not acceptable:
@@ -191,26 +191,7 @@ or locally for the *spring-integration* repository only by omitting the '--globa
     git config user.name "First Last"
     git config user.email user@mail.com
 
-== Run all tests prior to submission
+### Run all tests prior to submission
 
-See the https://github.com/spring-projects/spring-integration#checking-out-and-building[checking out and building] section of the README for instructions.
 Make sure that all tests pass prior to submitting your pull request.
 
-== Provide a Link to the GitHub issue in the Associated Pull Request
-
-Add a GitHub issue link to your first commit comment of the pull request on the last line, so your commit message may look like this:
-
-----
-    GH-1639: Add <spel-function> support
-
-    Fixes spring-projects/spring-integration#1639
-
-    * add `<spel-function>` XSD element
-    * add `SpelFunctionParser`
-    * add `SpelFunctionRegistrar` to avoid introducing some confused 'Method'-bean
-    * add `SpelFunctionRegistrar` collaboration with `IntegrationEvaluationContextFactoryBean`
-    * some refactoring for `IntegrationEvaluationContextFactoryBean`
-    * polishing some failed tests after this change
-----
-
-Please, follow Chris Beams' recommendations in regards to the good commit message: https://chris.beams.io/posts/git-commit[How to Write a Git Commit Message].
