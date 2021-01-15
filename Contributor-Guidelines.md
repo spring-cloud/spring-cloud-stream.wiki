@@ -6,39 +6,39 @@ what kind of changes are likely to be accepted; and what to expect from the Spri
 
 Please refer back to this document as a checklist before issuing any pull request; this will save time for everyone!
 
-== Code of Conduct
+### Code of Conduct
 
 Please see our [code of conduct](https://github.com/spring-projects/.github/blob/master/CODE_OF_CONDUCT.md)
 
-== Reporting Security Vulnerabilities
+### Reporting Security Vulnerabilities
 
-Please see our https://github.com/spring-projects/spring-integration/security/policy[Security policy].
+Please see our [Security policy](https://github.com/spring-projects/spring-integration/security/policy).
 
-== Understand the basics
+### Understand the basics
 
 Not sure what a *pull request* is, or how to submit one?
-Take a look at GitHub's excellent documentation: https://help.github.com/articles/using-pull-requests/[Using Pull Requests] first.
+Take a look at GitHub's excellent documentation: [Using Pull Requests](https://help.github.com/articles/using-pull-requests/) first.
 
-== Search GitHub issues first; create one if necessary
+### Search GitHub issues first; create one if necessary
 
 Is there already an issue that addresses your concern?
-Search the https://github.com/spring-cloud/spring-cloud-stream/issues[GitHub issue tracker] to see if you can find something similar.
+Search the [GitHub issue tracker](https://github.com/spring-cloud/spring-cloud-stream/issues) to see if you can find something similar.
 If not, please create a new issue in GitHub before submitting a pull request unless the change is truly trivial, e.g. typo fixes, removing compiler warnings, etc.
 
-== Sign the contributor license agreement
+### Sign the contributor license agreement
 
-If you have not previously done so, please fill out and submit the https://cla.pivotal.io/sign/spring[Contributor License Agreement (CLA)].
+If you have not previously done so, please fill out and submit the [Contributor License Agreement (CLA)](https://cla.pivotal.io/sign/spring).
 
 Very important, before we can accept any *Spring Integration contributions*, we will need you to sign the CLA.
 Signing the CLA does not grant anyone commit rights to the main repository, but it does mean that we can accept your contributions, and you will get an author credit if we do.
 
-== Fork the Repository
+### Fork the Repository
 
-1. Go to https://github.com/spring-cloud/spring-cloud-stream[https://github.com/spring-cloud/spring-cloud-stream]
+1. Go to [https://github.com/spring-cloud/spring-cloud-stream](https://github.com/spring-cloud/spring-cloud-stream)
 2. Hit the "fork" button and choose your own github account as the target
-3. For more detail see https://help.github.com/fork-a-repo/[Fork A Repo].
+3. For more detail see [Fork A Repo](https://help.github.com/fork-a-repo/).
 
-== Setup your Local Development Environment
+### Setup your Local Development Environment
 
 1. `git clone --recursive git@github.com:<your-github-username>/spring-cloud-stream.git`
 2. `cd spring-integration`
