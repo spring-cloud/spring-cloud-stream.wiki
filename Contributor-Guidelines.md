@@ -1,4 +1,4 @@
-= Spring Cloud Stream Contributor Guidelines
+### Spring Cloud Stream Contributor Guidelines
 
 Have something you'd like to contribute to **Spring Cloud Stream**?
 We welcome pull requests, but ask that you carefully read this document first to understand how best to submit them;
@@ -8,7 +8,7 @@ Please refer back to this document as a checklist before issuing any pull reques
 
 == Code of Conduct
 
-Please see our https://github.com/spring-projects/.github/blob/master/CODE_OF_CONDUCT.md[code of conduct]
+Please see our [code of conduct](https://github.com/spring-projects/.github/blob/master/CODE_OF_CONDUCT.md)
 
 == Reporting Security Vulnerabilities
 
