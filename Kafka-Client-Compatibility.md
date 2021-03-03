@@ -11,4 +11,4 @@ The following is the compatibility matrix of Spring cloud Stream supported versi
 
 Depending on the selected release-combination, the dependent projects will be referenced transitively when using maven or gradle for version management.
 
-* `Horsham` releases up to SR4 use Spring Boot `2.2.x` and starting with `Horham.SR5`, the boot version used is `2.3.x`. Same boot dependencies are used for the corresponding upstream Spring Cloud `Hoxton` releases as well. 
+* `Horsham` releases of Spring Cloud Stream up to SR4 use Spring Boot `2.2.x` and starting with `Horham.SR5`, the boot version used is `2.3.x`. Same boot dependencies are used for the corresponding upstream Spring Cloud `Hoxton` releases as well. 
