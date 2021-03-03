@@ -2,6 +2,8 @@ Spring Cloud Stream's Kafka binder builds upon Spring Kafka and Spring Integrati
 
 The following is the compatibility matrix of Spring cloud Stream and its dependent projects (and broker versions):
 
+(For Spring Kafka level compatibility matrix, please visit [here](https://spring.io/projects/spring-kafka))
+
 | Spring Cloud Stream Version | Spring for Apache Kafka Version | Spring Integration for Apache Kafka Version | kafka-clients | 
 |-----------------------------|---------------------------------|---------------------------------------------|---------------|
 | 3.0.x   | 2.3.x             | 3.2.x                       | 2.3.x, 2.2.x, 2.1.x, 2.0.x,  | 
