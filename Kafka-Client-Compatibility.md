@@ -6,7 +6,8 @@ The following is the compatibility matrix of Spring cloud Stream and its depende
 
 | Spring Cloud Stream Version | Spring for Apache Kafka Version | Spring Integration for Apache Kafka Version | kafka-clients | 
 |-----------------------------|---------------------------------|---------------------------------------------|---------------|
-| 3.0.x   | 2.3.x             | 3.2.x                       | 2.3.x, 2.2.x, 2.1.x, 2.0.x,  | 
+| 3.1.x   | 2.6.x             | 5.4.x                      | 2.6.x  | 
+| 3.0.x   | 2.3.x             | 3.2.x                       | 2.3.x, 2.2.x, 2.1.x, 2.0.x  | 
 | 2.2.x   | 2.2.x             | 3.1.x                       | 2.2.x, 2.1.x, 2.0.x |
 | 2.1.x   | 2.2.x             | 3.1.x                       | 2.0.0, 1.1.x, 1.0.x<sup>(*)</sup>                       | 
 | 2.0.x   | 2.1.x             | 3.0.x                       | 1.1.x, 1.0.x<sup>(*)</sup>                       | 
