@@ -40,8 +40,8 @@ Signing the CLA does not grant anyone commit rights to the main repository, but 
 
 ### Setup your Local Development Environment
 
-1. `git clone --recursive git@github.com:<your-github-username>/spring-cloud-stream.git`
-2. `cd spring-integration`
+1. `git clone git@github.com:<your-github-username>/spring-cloud-stream.git`
+2. `cd spring-cloud-stream`
 3. `git remote show`
 _you should see only 'origin' - which is the fork you created for your own github account_
 4. `git remote add upstream git@github.com:spring-cloud/spring-cloud-stream.git`
